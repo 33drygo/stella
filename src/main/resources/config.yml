@@ -1,0 +1,44 @@
+# Stella — plugin settings
+
+# Checks Modrinth for a newer version on startup.
+update-checker:
+  enabled: true
+  # Notify OPs when they join if an update is available.
+  notify-ops: true
+
+teams:
+  # Default color when creating a team.
+  default-color: "#FFFFFF"
+  # Default priority when not specified in /team create.
+  default-priority: 0
+
+# Optional integrations.
+hooks:
+  # Reflects team membership as LuckPerms inheritance groups.
+  # team_groups maps team-id -> group name. Only the groups listed
+  # here are touched. A player in multiple mapped teams receives multiple groups.
+  # Requires LuckPerms. Download at https://luckperms.net
+  luckperms:
+    enabled: false
+    # Example:
+    #   admins: staff
+    #   vip: vip
+    team_groups: {}
+
+  # Reflects teams as vanilla scoreboard teams; the nametag takes the color
+  # of the primary team (highest priority). team_groups maps team-id ->
+  # scoreboard team name (max 16 characters, must be unique).
+  minecraft_team:
+    enabled: false
+    # Example:
+    #   admins: sb_admins
+    #   vip: sb_vip
+    team_groups: {}
+
+  # Adds teamless players to a default team on join.
+  # Players with the 'stella.autoteam.bypass' permission are always exempt.
+  auto_team:
+    enabled: false
+    team: ""
+    # If true, OPs are not auto-assigned.
+    op_bypass: false

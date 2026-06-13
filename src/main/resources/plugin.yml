@@ -1,0 +1,67 @@
+name: stella
+main: dev.drygo.stella.Stella
+version: ${version}
+api-version: 1.20
+authors:
+  - 33drygo
+description: A star-powered player teams plugin.
+website: https://modrinth.com/plugin/stella-was-taken
+softdepend: [LuckPerms, PlaceholderAPI]
+commands:
+  stella:
+    description: Stella main command.
+    usage: /stella
+permissions:
+  stella.admin:
+    description: Grants access to all Stella features.
+    default: op
+    children:
+      stella.reload: true
+      stella.team: true
+  stella.reload:
+    description: Reload the plugin configuration.
+    default: op
+  stella.team:
+    description: Access to all team commands.
+    default: op
+    children:
+      stella.team.list: true
+      stella.team.manage: true
+  stella.team.list:
+    description: View teams and their details (list, info).
+    default: op
+  stella.team.manage:
+    description: Create, delete and edit teams.
+    default: op
+    children:
+      stella.team.create: true
+      stella.team.delete: true
+      stella.team.add: true
+      stella.team.remove: true
+      stella.team.setname: true
+      stella.team.setcolor: true
+      stella.team.setpriority: true
+  stella.team.create:
+    description: Create new teams.
+    default: op
+  stella.team.delete:
+    description: Delete teams.
+    default: op
+  stella.team.add:
+    description: Add members to a team.
+    default: op
+  stella.team.remove:
+    description: Remove members from a team.
+    default: op
+  stella.team.setname:
+    description: Set a team's display name.
+    default: op
+  stella.team.setcolor:
+    description: Set a team's color.
+    default: op
+  stella.team.setpriority:
+    description: Set a team's priority.
+    default: op
+  stella.autoteam.bypass:
+    description: Exempts a player from auto-team-on-join.
+    default: false
