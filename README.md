@@ -1,8 +1,13 @@
 ![Header](https://assets.drygo.dev/uploads/modrinth/stella/og.webp)
+<div align="center">
+
 [![Available on Modrinth](https://assets.drygo.dev/uploads/stella/badges/badge-modrinth.png)](https://modrinth.com/plugin/stella-was-taken)
 ![Available for Jitpack](https://assets.drygo.dev/uploads/stella/badges/badge-jitpack.png)
+<br/>
 ![Syncs with LuckPerms](https://assets.drygo.dev/uploads/stella/badges/badge-luckperms.png)
 ![Supports PlaceholderAPI](https://assets.drygo.dev/uploads/stella/badges/badge-placeholderapi.png)
+
+</div>
 
 # Stella 🌠
 
