@@ -160,8 +160,22 @@ public class TeamCommand extends BaseCommand {
     @Subcommand("delete")
     @CommandPermission("stella.team.delete")
     @Syntax("<team>")
-    @CommandCompletion("@teams")
+    @CommandCompletion("@teams_all")
     public void onDelete(CommandSender sender, @Single String id) {
+        if (id.equalsIgnoreCase("@all")) {
+            List<String> ids = TeamManager.getTeamIds();
+            if (ids.isEmpty()) {
+                sender.sendMessage(ChatUtils.getMessage("team.list.empty", null));
+                return;
+            }
+            int count = 0;
+            for (String teamId : ids) {
+                if (TeamManager.deleteTeam(teamId)) count++;
+            }
+            sender.sendMessage(ChatUtils.getMessage("team.delete.bulk", null).replace("%count%", String.valueOf(count)));
+            return;
+        }
+
         if (!TeamManager.deleteTeam(id)) {
             sender.sendMessage(ChatUtils.getMessage("team.error.not_found", null).replace("%team%", id));
             return;
@@ -169,52 +183,68 @@ public class TeamCommand extends BaseCommand {
         sender.sendMessage(ChatUtils.getMessage("team.delete.success", null).replace("%team%", id.toLowerCase()));
     }
 
-    @Subcommand("add")
-    @CommandPermission("stella.team.add")
+    @Subcommand("join")
+    @CommandPermission("stella.team.join")
     @Syntax("<team> [target]")
-    @CommandCompletion("@teams @targets")
-    public void onAdd(CommandSender sender, @Single String id, @Optional @Single String target) {
-        Team team = requireTeam(sender, id);
-        if (team == null) return;
+    @CommandCompletion("@teams_all @targets")
+    public void onJoin(CommandSender sender, @Single String id, @Optional @Single String target) {
+        List<Team> teams = resolveTeams(sender, id);
+        if (teams == null) return;
 
         List<OfflinePlayer> targets = resolveTargets(sender, target);
         if (targets == null) return;
 
-        List<UUID> changed = new ArrayList<>();
-        for (OfflinePlayer p : targets) {
-            if (TeamManager.addMember(team.getId(), p.getUniqueId())) changed.add(p.getUniqueId());
+        int changed = 0;
+        for (Team team : teams) {
+            for (OfflinePlayer p : targets) {
+                if (TeamManager.addMember(team.getId(), p.getUniqueId())) changed++;
+            }
         }
 
-        if (changed.isEmpty()) {
-            sender.sendMessage(ChatUtils.getMessage("team.add.none", null).replace("%team%", team.getId()));
+        if (changed == 0) {
+            sender.sendMessage(ChatUtils.getMessage("team.join.none", null).replace("%team%", teamLabel(id, teams)));
             return;
         }
 
-        sender.sendMessage(reportMessage("team.add.success", "team.add.bulk", targets, changed.size(), team));
+        if (teams.size() == 1) {
+            sender.sendMessage(reportMessage("team.join.success", "team.join.bulk", targets, changed, teams.get(0)));
+        } else {
+            sender.sendMessage(ChatUtils.getMessage("team.join.bulk_teams", null)
+                    .replace("%count%", String.valueOf(changed))
+                    .replace("%teams%", String.valueOf(teams.size())));
+        }
     }
 
-    @Subcommand("remove")
-    @CommandPermission("stella.team.remove")
+    @Subcommand("leave")
+    @CommandPermission("stella.team.leave")
     @Syntax("<team> [target]")
-    @CommandCompletion("@teams @targets")
-    public void onRemove(CommandSender sender, @Single String id, @Optional @Single String target) {
-        Team team = requireTeam(sender, id);
-        if (team == null) return;
+    @CommandCompletion("@teams_all @targets")
+    public void onLeave(CommandSender sender, @Single String id, @Optional @Single String target) {
+        List<Team> teams = resolveTeams(sender, id);
+        if (teams == null) return;
 
         List<OfflinePlayer> targets = resolveTargets(sender, target);
         if (targets == null) return;
 
-        List<UUID> changed = new ArrayList<>();
-        for (OfflinePlayer p : targets) {
-            if (TeamManager.removeMember(team.getId(), p.getUniqueId())) changed.add(p.getUniqueId());
+        int changed = 0;
+        for (Team team : teams) {
+            for (OfflinePlayer p : targets) {
+                if (TeamManager.removeMember(team.getId(), p.getUniqueId())) changed++;
+            }
         }
 
-        if (changed.isEmpty()) {
-            sender.sendMessage(ChatUtils.getMessage("team.remove.none", null).replace("%team%", team.getId()));
+        if (changed == 0) {
+            sender.sendMessage(ChatUtils.getMessage("team.leave.none", null).replace("%team%", teamLabel(id, teams)));
             return;
         }
 
-        sender.sendMessage(reportMessage("team.remove.success", "team.remove.bulk", targets, changed.size(), team));
+        if (teams.size() == 1) {
+            sender.sendMessage(reportMessage("team.leave.success", "team.leave.bulk", targets, changed, teams.get(0)));
+        } else {
+            sender.sendMessage(ChatUtils.getMessage("team.leave.bulk_teams", null)
+                    .replace("%count%", String.valueOf(changed))
+                    .replace("%teams%", String.valueOf(teams.size())));
+        }
     }
 
     @Subcommand("setname")
@@ -259,6 +289,27 @@ public class TeamCommand extends BaseCommand {
         TeamManager.setPriority(team.getId(), priority);
         sender.sendMessage(ChatUtils.getMessage("team.set.priority", null)
                 .replace("%team%", team.getId()).replace("%value%", String.valueOf(priority)));
+    }
+
+    // Resolves the team argument to one or more teams. '@all' selects every team; any other
+    // token resolves to a single team (with a not-found error otherwise). Returns null on error.
+    private List<Team> resolveTeams(CommandSender sender, String id) {
+        if (id.equalsIgnoreCase("@all")) {
+            List<Team> all = TeamManager.getTeams();
+            if (all.isEmpty()) {
+                sender.sendMessage(ChatUtils.getMessage("team.list.empty", null));
+                return null;
+            }
+            return all;
+        }
+
+        Team team = requireTeam(sender, id);
+        if (team == null) return null;
+        return List.of(team);
+    }
+
+    private String teamLabel(String id, List<Team> teams) {
+        return teams.size() == 1 ? teams.get(0).getId() : id.toLowerCase();
     }
 
     private Team requireTeam(CommandSender sender, String id) {

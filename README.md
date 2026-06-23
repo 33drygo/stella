@@ -36,9 +36,9 @@ Everything lives under `/stella`:
 
 ```
 /stella create <id> [priority]              Create a team
-/stella delete <team>                       Delete a team
-/stella add <team> [target]                 Add member(s) — @all, @online, @team:<id>
-/stella remove <team> [target]              Remove member(s)
+/stella delete <team>                       Delete a team — <team> may be @all
+/stella join <team> [target]                Add member(s) — <team> @all · target @all, @online, @team:<id>
+/stella leave <team> [target]               Remove member(s)
 /stella setname | setcolor | setpriority    Customize a team
 /stella info team|player <name>             Inspect a team or player
 /stella list                                List all teams

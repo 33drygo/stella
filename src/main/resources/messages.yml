@@ -33,13 +33,16 @@ team:
     invalid: "%prefix% #FB7185'#ff9caa%team%#FB7185' is not a valid team id."
   delete:
     success: "%prefix% #9BE0A8Team #c8f7d1%team% #9BE0A8deleted."
-  add:
+    bulk: "%prefix% #9BE0A8Deleted #c8f7d1%count% #9BE0A8team(s)."
+  join:
     success: "%prefix% #9BE0A8Added #c8f7d1%member% #9BE0A8to #c8f7d1%team%#9BE0A8."
     bulk: "%prefix% #9BE0A8Added #c8f7d1%count% #9BE0A8player(s) to #c8f7d1%team%#9BE0A8."
+    bulk_teams: "%prefix% #9BE0A8Added #c8f7d1%count% #9BE0A8membership(s) across #c8f7d1%teams% #9BE0A8team(s)."
     none: "%prefix% #FFD98CNo players were added to #7DA8FF%team%#FFD98C."
-  remove:
+  leave:
     success: "%prefix% #9BE0A8Removed #c8f7d1%member% #9BE0A8from #c8f7d1%team%#9BE0A8."
     bulk: "%prefix% #9BE0A8Removed #c8f7d1%count% #9BE0A8player(s) from #c8f7d1%team%#9BE0A8."
+    bulk_teams: "%prefix% #9BE0A8Removed #c8f7d1%count% #9BE0A8membership(s) across #c8f7d1%teams% #9BE0A8team(s)."
     none: "%prefix% #FFD98CNo matching members in &f%team%#FFD98C."
   target:
     unknown: "%prefix% #FB7185'#ff9caa%target%#FB7185' did not match any player."

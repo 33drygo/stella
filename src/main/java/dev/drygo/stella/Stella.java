@@ -51,6 +51,12 @@ public class Stella extends JavaPlugin {
         commandManager.registerCommand(new TeamCommand());
         commandManager.getCommandCompletions().registerCompletion("teams",
                 c -> TeamManager.getTeamIds());
+        commandManager.getCommandCompletions().registerCompletion("teams_all", c -> {
+            java.util.List<String> out = new java.util.ArrayList<>();
+            out.add("@all");
+            out.addAll(TeamManager.getTeamIds());
+            return out;
+        });
         commandManager.getCommandCompletions().registerCompletion("targets", c -> {
             java.util.List<String> out = new java.util.ArrayList<>(TargetResolver.completions());
             getServer().getOnlinePlayers().forEach(p -> out.add(p.getName()));

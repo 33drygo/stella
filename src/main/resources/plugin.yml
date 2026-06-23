@@ -36,8 +36,8 @@ permissions:
     children:
       stella.team.create: true
       stella.team.delete: true
-      stella.team.add: true
-      stella.team.remove: true
+      stella.team.join: true
+      stella.team.leave: true
       stella.team.setname: true
       stella.team.setcolor: true
       stella.team.setpriority: true
@@ -47,10 +47,10 @@ permissions:
   stella.team.delete:
     description: Delete teams.
     default: op
-  stella.team.add:
+  stella.team.join:
     description: Add members to a team.
     default: op
-  stella.team.remove:
+  stella.team.leave:
     description: Remove members from a team.
     default: op
   stella.team.setname:
