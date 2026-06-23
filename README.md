@@ -11,6 +11,8 @@
 
 # Stella 🌠
 
+> 🧶 **Looking for the Fabric mod?** See the [`fabric` branch](https://github.com/33drygo/stella/tree/fabric).
+
 **Stella** is a star-powered player-teams plugin for Spigot & Paper servers — lightweight, fully configurable, and built to organize your players with priorities, colors, and powerful targeting.
 
 > Supports **Minecraft 1.20.x – 1.21.x** on Spigot/Paper (and forks like Purpur). LuckPerms & PlaceholderAPI are optional.
