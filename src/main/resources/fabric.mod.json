@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "stella",
+  "version": "${version}",
+  "name": "Stella",
+  "description": "A star-powered player-teams mod — priorities, hex colors, and powerful targeting.",
+  "authors": [
+    "33drygo"
+  ],
+  "contact": {
+    "homepage": "https://modrinth.com/mod/stella-was-taken",
+    "sources": "https://github.com/33drygo/stella"
+  },
+  "license": "All-Rights-Reserved",
+  "icon": "assets/stella/icon.png",
+  "environment": "server",
+  "entrypoints": {
+    "main": [
+      "dev.drygo.stella.Stella"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  },
+  "suggests": {
+    "placeholder-api": "*"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "prefix": "#A9C8FF&lsτellα#5B86D9∙&r ",
+  "reload": {
+    "success": "%prefix%#9BE0A8Configuration reloaded."
+  },
+  "team": {
+    "list": {
+      "empty": "%prefix%#C8D0E6There are no teams yet.",
+      "header": " #A9C8FF&lsτellα #5B86D9∙  #7ea4ed&lTEAMS",
+      "divider": " #5B86D9&m                                          &r",
+      "entry": " #5B86D9∙ #A9C8FF%team% #6B7280— #C8D0E6priority #E5E7EB%priority% #6B7280· #C8D0E6%members% #E5E7EBmember(s)"
+    },
+    "info": {
+      "usage": "%prefix%#FB7185Usage: #FF9CAA/stella info <team|player> <name>",
+      "header": " #7ea4ed&lTEAM #5B86D9∙  %color%%team%",
+      "divider": " #5B86D9&m                                          &r",
+      "line": "  #5B86D9∙ #C8D0E6%field%#6B7280: #E5E7EB%value%",
+      "member": "    #5B86D9- #E5E7EB%member%",
+      "members_more": "    #6B7280(+%count% more)"
+    },
+    "player": {
+      "header": " #7ea4ed&lPLAYER #5B86D9∙  #A9C8FF%member%",
+      "divider": " #5B86D9&m                                          &r",
+      "none": "  #5B86D9∙ #C8D0E6%member% belongs to no team.",
+      "main": "  #FFD98C★ %color%%team% #6B7280— #E5E7EB%priority%",
+      "entry": "  #5B86D9∙ %color%%team% #6B7280— #E5E7EB%priority%"
+    },
+    "create": {
+      "success": "%prefix%#9BE0A8Team #C8F7D1%team% #9BE0A8created.",
+      "exists": "%prefix%#FB7185A team named #FF9CAA%team% #FB7185already exists.",
+      "invalid": "%prefix%#FB7185'#FF9CAA%team%#FB7185' is not a valid team id."
+    },
+    "delete": {
+      "success": "%prefix%#9BE0A8Team #C8F7D1%team% #9BE0A8deleted.",
+      "bulk": "%prefix%#9BE0A8Deleted #C8F7D1%count% #9BE0A8team(s)."
+    },
+    "join": {
+      "success": "%prefix%#9BE0A8Added #C8F7D1%member% #9BE0A8to #C8F7D1%team%#9BE0A8.",
+      "bulk": "%prefix%#9BE0A8Added #C8F7D1%count% #9BE0A8player(s) to #C8F7D1%team%#9BE0A8.",
+      "bulk_teams": "%prefix%#9BE0A8Added #C8F7D1%count% #9BE0A8membership(s) across #C8F7D1%teams% #9BE0A8team(s).",
+      "none": "%prefix%#FFD98CNo players were added to #7DA8FF%team%#FFD98C."
+    },
+    "leave": {
+      "success": "%prefix%#9BE0A8Removed #C8F7D1%member% #9BE0A8from #C8F7D1%team%#9BE0A8.",
+      "bulk": "%prefix%#9BE0A8Removed #C8F7D1%count% #9BE0A8player(s) from #C8F7D1%team%#9BE0A8.",
+      "bulk_teams": "%prefix%#9BE0A8Removed #C8F7D1%count% #9BE0A8membership(s) across #C8F7D1%teams% #9BE0A8team(s).",
+      "none": "%prefix%#FFD98CNo players were removed from #7DA8FF%team%#FFD98C."
+    },
+    "set": {
+      "name": "%prefix%#9BE0A8Set #C8F7D1%team%#9BE0A8's display name to #C8F7D1%value%#9BE0A8.",
+      "color": "%prefix%#9BE0A8Set #C8F7D1%team%#9BE0A8's color to %value%#9BE0A8.",
+      "color_invalid": "%prefix%#FB7185'#FF9CAA%value%#FB7185' is not a valid #RRGGBB color.",
+      "priority": "%prefix%#9BE0A8Set #C8F7D1%team%#9BE0A8's priority to #C8F7D1%value%#9BE0A8."
+    },
+    "error": {
+      "not_found": "%prefix%#FB7185No team named #FF9CAA%team%#FB7185 exists."
+    },
+    "target": {
+      "unknown": "%prefix%#FB7185Couldn't find a target named #FF9CAA%target%#FB7185.",
+      "required": "%prefix%#FB7185You must specify a target (player, @all, @online, or @team:<id>)."
+    }
+  },
+  "update": {
+    "available": [
+      "%prefix%#FFD98CA new update is available!",
+      "#C8D0E6Current: #E5E7EB%current% #5B86D9→ #C8D0E6Latest: #9BE0A8%latest%",
+      "#7ea4edhttps://modrinth.com/mod/stella-was-taken"
+    ]
+  }
+}
