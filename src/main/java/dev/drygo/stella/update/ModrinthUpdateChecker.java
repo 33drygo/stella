@@ -12,7 +12,7 @@ import java.util.Optional;
 
 public final class ModrinthUpdateChecker {
 
-    private static final String API_URL = "https://api.modrinth.com/v2/project/E4NdaHMh/version";
+    private static final String API_URL = "https://api.modrinth.com/v2/project/ZfGEbkwT/version";
 
     private ModrinthUpdateChecker() {}
 
